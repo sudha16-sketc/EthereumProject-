@@ -1,0 +1,197 @@
+/* Bug Busters Arena - main CSS (drop into BugBustersArena.css) */
+
+.bba-body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #071024 0%, #000 100%);
+  color: #eaf6ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px;
+  gap: 14px;
+  font-family: Inter, system-ui, Arial, sans-serif;
+}
+
+.bba-title {
+  font-size: 28px;
+  font-weight: 700;
+  text-shadow: 0 0 18px rgba(120, 200, 255, 0.12);
+  color: #cfeeff;
+}
+
+/* Arena layout */
+.bba-arena {
+  width: 100%;
+  display:flex;
+  position: relative;
+  align-items: flex-end;
+  
+}
+
+
+
+.bba-center {
+  width: 72.6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between
+}
+
+/* Panels */
+.panel-arena, .panel-qna, .panel-score {
+  background: rgba(255,255,255,0.03);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.03);   
+  gap: 10px;
+}
+.panel-score{
+  height: 100%;
+}
+.panel-arena{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 400px;
+  width: 1500px;
+  margin-bottom: 12px;
+}
+
+/* small text */
+.small {
+  color: rgba(230, 245, 255, 0.8);
+  font-size: 13px;
+}
+
+/* character wrapper (for animation classes) */
+.bba-character {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+
+.bba-character.attack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: radial-gradient(circle, rgba(255,255,255,0.25) 10%, transparent 60%);
+  animation: bba-ripple 0.6s ease-out forwards;
+  pointer-events: none;
+}
+.bba-character.hurt {
+  animation: bba-shake 0.45s ease-in-out;
+  filter: hue-rotate(10deg) saturate(1.2);
+}
+
+/* ripple & shake */
+@keyframes bba-ripple {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes bba-shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+
+/* HP bar */
+.hp-bar {
+  width: 220px;
+  height: 12px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.hp-bar .hp-fill {
+  height: 100%;
+  transition: width 300ms linear;
+  background: linear-gradient(90deg, #68f, #2ad3ff);
+}
+.hp-bar.enemy .hp-fill {
+  background: linear-gradient(90deg, #ff6b6b, #ff8b8b);
+}
+
+/* Logic energy (combo) */
+.logic-energy {
+  margin-top: 8px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.energy-label { font-size: 12px; color: rgba(220,240,255,0.8); }
+.energy-bar {
+  width: 100%;
+  height: 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.energy-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #9ae6ff, #2ad3ff);
+  transition: width 240ms linear;
+}
+
+/* choices and center panel */
+.question { font-size: 18px; font-weight: 600; color: #eaf6ff; text-align: center; margin-bottom: 6px; }
+.choices { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.choice, .choice:disabled, button.choice {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.02);
+  color: #eaf6ff;
+  cursor: pointer;
+  text-align: left;
+}
+.choice:hover { transform: translateX(6px); transition: 0.15s; }
+.choice:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* footer */
+.bba-footer { display: flex;flex-direction: column; gap: 12px; margin-top: 8px; }
+.primary {
+  background: linear-gradient(90deg, #00d4ff, #0072ff);
+  color: #031028;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+/* overlay & dialog */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(1,3,8,0.6), rgba(0,0,0,0.8));
+  z-index: 50;
+}
+.dialog {
+  background: #051623;
+  padding: 18px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.03);
+  text-align: center;
+}
+.dialog h2 { color: #9ae6ff; margin-bottom: 6px; }
+.dialog p { color: #d8f4ff; margin-bottom: 12px; }
+
+/* responsive */
+@media (max-width: 880px) {
+  .bba-arena { flex-direction: column; align-items: center; gap: 12px; }
+  .bba-side, .bba-center { width: 100%; }
+  .hp-bar, .energy-bar { width: 100%; }
+}

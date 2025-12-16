@@ -1,0 +1,33 @@
+.heroOverlay{
+  display: absolute;
+  background-color: black;
+  opacity: 10%;
+}
+
+h2 {
+  font-size: 120px;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-weight: 900;
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 2.25rem; /* Tailwind text-4xl */
+  color: white;       /* text-white */
+  font-weight: 700;   /* font-bold */
+}
+.hero-text button:hover {
+  background-color: #000;
+  color: #fff;
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+
+
+/* For medium screens and above */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 3.75rem; /* Tailwind text-6xl */
+  }
+}

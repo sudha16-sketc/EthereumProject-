@@ -1,0 +1,101 @@
+/* Hide scrollbar but keep scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE & Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+.playerDetail{
+  background: #000;
+  width: 100%;
+  height: 80px;
+  position: relative;
+  border: 3px solid rgb(255, 238, 0);
+}
+.player-border-corner-left{
+  position: absolute;
+  background:rgb(255, 238, 0);
+  clip-path: polygon(0 0, 100% 0%, 73% 100%, 0% 100%);
+  width: 550px;
+  height: 100%;
+  left: 0%;
+  top: 0%;
+}
+.player-border-corner2{
+  position: absolute;
+  background:rgb(255, 238, 0);
+  clip-path: polygon(25% 0, 100% 0%, 100% 100%, 0% 100%);
+  width: 550px;
+  height: 100%;
+  right: 0%;
+  top: 0%;
+}
+.backbtn{
+  clip-path: polygon(0 0, 100% 0%, 75% 100%, 0% 100%);
+  height: 100%;
+  width: 200px;
+  margin: 0%;
+}
+
+.nextbtn{
+  clip-path: polygon(25% 0, 100% 0%, 100% 100%, 0% 100%);
+  height: 100%;
+  width: 200px;
+  margin: 0%;
+}
+
+.rewardContainer , .language-container{
+  position: relative;
+  border: 3px solid rgb(255, 238, 0);
+  padding: 10px;
+}
+
+
+
+.border-corner{
+  position: absolute;
+  background:rgb(255, 238, 0);
+  clip-path: polygon(0 0, 100% 0%, 53% 100%, 0% 100%);
+  width: 150px;
+  height: 30px;
+  left: 0%;
+  top: 0%;
+}
+/* Wrapper for bottom HUD inside card */
+/* The bottom sliding HUD */
+.character-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  padding: 12px;
+
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+
+  transform: translateY(130px);
+  opacity: 0;
+  transition: transform 0.35s ease-out, opacity 0.35s ease-out;
+}
+
+/* Hover reveals HUD */
+.character-card:hover .character-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Ensure character card is a positioning parent */
+.character-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover animation for lift + glow */
+.character-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 15px 25px rgba(255, 255, 0, 0.35);
+}

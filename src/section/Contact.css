@@ -1,0 +1,77 @@
+.contact-section {
+  position: relative;
+  width: 100%;
+  margin-top: 100px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  margin-bottom: 100px;
+}
+
+.contact-section .img1 {
+  position: absolute;
+  top: 10%;
+  right: 50px;
+  height: 500px;
+  width: 300px;
+  clip-path: polygon(25% 0%, 100% 0%, 83% 100%, 0% 100%);
+}
+
+.contact-section .img2 {
+  position: absolute;
+  top: 10px;
+  left: 130px;
+  height: 500px;
+  
+  clip-path: polygon(25% 0%, 90% 14%, 100% 50%, 75% 100%, 24% 61%, 0 63%);
+}
+
+
+
+.contact-section p {
+  margin-top: 100px;
+}
+
+.contact-section h1 {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 80px;
+  max-width: 550px;
+  text-align: center;
+  background: linear-gradient(
+    to right,
+    #4acfee,
+    #53f8c9,
+    #02d79a,
+    #6070fd,
+    #2a46ff,
+    #0099ff,
+    #4acfee
+  );
+  background-size: 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: animate-gradient 2.5s linear infinite;
+}
+
+.contact-section button {
+  padding: 10px 25px;
+  border: 1px solid gray;
+  background-color: #0f1217;
+  color: gray;
+  border-radius: 20px;
+  box-shadow: 0 0 10px gray;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.contact-section a {
+  text-decoration: none;
+  color: white;
+}
+
+.contact-section button:hover {
+  opacity: 0.8;
+  box-shadow: 0 0 15px gray;
+}
